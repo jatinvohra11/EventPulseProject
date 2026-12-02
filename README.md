@@ -1,343 +1,331 @@
-# EventPulse
+# EventPulse 🚀
 
-EventPulse is a modern Android application designed to help students
-discover, explore, and participate in events happening across their
-college campus.
+**EventPulse** is a modern Android application designed to help students discover, explore, and participate in events happening across their college campus.
 
-The project is being developed using **Kotlin** and **Jetpack Compose**,
-with a modern, attractive, and student-friendly interface.
+Built using **Kotlin, Jetpack Compose, Firebase Authentication, and Cloud Firestore**, EventPulse provides separate experiences for students and event organizers, with a modern and student-friendly interface.
 
-------------------------------------------------------------------------
+---
 
 ## 🚀 Project Progress
 
-### Phase 0 -- Project Setup
+### Phase 0 — Project Setup
 
--   Project created in Android Studio
--   Project name: **EventPulse**
--   Application ID: `com.eventpulse.app`
--   Kotlin selected as the development language
--   Jetpack Compose and Material 3 used for UI development
--   Off-white and sky-blue theme selected
--   EventPulse branding and logo finalized
+- Android project created in Android Studio.
+- Project name: **EventPulse**
+- Application ID: `com.eventpulse.app`
+- Kotlin selected as the development language.
+- Jetpack Compose and Material 3 used for UI development.
+- Off-white and sky-blue theme selected.
+- EventPulse branding and logo finalized.
 
-------------------------------------------------------------------------
+---
 
-## 🔐 Phase 1 -- Authentication UI
+## 🔐 Phase 1 — Authentication System
 
-### Student Login
+EventPulse includes separate authentication flows for students and organizers.
 
-Implemented student email/password login UI, Google login option, forgot
-password, student registration navigation, organizer login navigation,
-password show/hide, animations, and EventPulse branding.
+### Student Authentication
 
-### Student Registration
+- Student registration.
+- Student email and password login.
+- Full name and student ID fields.
+- Password and confirm password fields.
+- Password visibility toggle.
+- Forgot password functionality.
+- Google Sign-In option.
+- Form validation and error handling.
+- Navigation between login and registration screens.
 
-Implemented full name, student email, student ID, password, confirm
-password, validation UI, account creation, Google signup option,
-back/login navigation, and a scrollable registration form.
+### Organizer Authentication
 
-### Organizer Login
+- Organizer registration.
+- Organizer email and password login.
+- Organization name and organizer name fields.
+- Phone number and organization type fields.
+- Password and confirm password fields.
+- Password visibility toggle.
+- Forgot password functionality.
+- Google Sign-In option.
+- Navigation between organizer login and registration screens.
 
-Implemented organizer email/password login UI, Google login option,
-forgot password, organizer registration navigation, back navigation,
-password show/hide, and EventPulse branding.
+---
 
-### Organizer Registration
+## 🔥 Phase 2 — Firebase Backend Integration
 
-Implemented organization name, organizer name, organizer email, phone
-number, organization type, password, confirm password, account creation,
-Google signup option, back/login navigation, and a scrollable
-registration form.
+Firebase is integrated as the backend foundation of EventPulse.
 
-------------------------------------------------------------------------
+### Firebase Services
 
-# 🔥 Phase 2 -- Firebase Backend & Authentication
+- Firebase project configured.
+- Android application connected to Firebase.
+- Firebase Authentication integrated.
+- Cloud Firestore integrated.
+- Google Services Gradle plugin configured.
+- Firebase Android BoM configured.
 
-Firebase has been integrated into EventPulse as the backend foundation
-for authentication and future application features.
+### Authentication Features
 
-### Firebase Setup
+- Student account creation.
+- Student login verification.
+- Organizer account creation.
+- Organizer login verification.
+- Firebase user authentication.
+- Login loading states.
+- Authentication error handling.
+- Forgot password flow.
+- Firebase Console user management.
 
--   Firebase project created for EventPulse
--   Android application registered with Firebase
--   Package name configured as `com.eventpulse.app`
--   `google-services.json` added to the Android app
--   Google Services Gradle plugin configured
--   Firebase Android BoM integrated
--   Firebase Authentication SDK integrated
+### Firestore Database
 
-### Email & Password Authentication
+The application uses Cloud Firestore to store and manage application data.
 
-Student and organizer authentication flows are connected with Firebase
-Authentication.
+Current collections include:
 
-Implemented:
+| Collection | Purpose |
+|---|---|
+| `users` | User information |
+| `events` | Event details |
+| `registrations` | Student event registrations |
+| `savedEvents` | Saved events |
+| `clubs` | Club information |
+| `clubMembers` | Club membership data |
+| `notifications` | Notification data |
 
--   Student account creation
--   Student email/password login
--   Organizer account creation
--   Organizer email/password login
--   Firebase user account creation
--   Firebase login verification
--   Login loading state
--   Authentication error handling
--   Forgot password flow
--   Firebase Console user management
+---
 
-Current architecture:
+## 🏠 Phase 3 — Student Home & Dashboard
 
-``` text
-EventPulse Android App
-          ↓
-Firebase Authentication
-          ↓
-     User Accounts
-          ↓
-   Firebase Console
-```
+The Student Home screen provides a personalized dashboard after authentication.
 
-### Current Authentication Flow
+### Student Dashboard Features
 
-``` text
-App Launch
-    ↓
-Student Login
-    ├── Student Registration
-    │       ↓
-    │   Firebase Account
-    │
-    ├── Student Login
-    │       ↓
-    │   Firebase Authentication
-    │       ↓
-    │   Student Home
-    │
-    └── Organizer Login
-            ↓
-       Organizer Registration
-            ↓
-       Firebase Account
-```
+- Personalized greeting using the logged-in student's name.
+- Modern EventPulse dashboard.
+- Off-white and sky-blue visual theme.
+- Animated background elements.
+- Animated search interaction.
+- Featured events section.
+- Live and upcoming events sections.
+- Event cards with dates and locations.
+- Event categories and filtering.
+- Clubs and communities sections.
+- Hobbies section.
+- Event memories section.
+- Bottom navigation.
+- Floating EventPulse AI Assistant button.
 
-Google Sign-In configuration has also been started and is planned for
-the complete authentication flow.
+### Student Navigation
 
-------------------------------------------------------------------------
+- Home
+- Explore
+- My Events
+- Clubs
+- Profile
 
-# 🏠 Phase 3 -- Student Home / Dashboard UI
+### Event Discovery & Registration
 
-The initial Student Home screen has been implemented after
-authentication.
+- Published events are retrieved from Firestore.
+- Event information is displayed in the student interface.
+- Students can register for events.
+- Registration information is stored in Firestore.
+- Students can view their registered events.
+- Saved event functionality is connected to the Firestore data structure.
 
-### Current Student Home Features
-
--   Personalized greeting using the logged-in student's name
--   Modern EventPulse dashboard
--   Off-white and sky-blue visual language
--   Animated/light background decorative circles
--   Compact animated search interaction
--   Featured event section
--   Live events section
--   Event cards
--   Event dates and locations
--   Event categories
--   Category filtering UI
--   Upcoming events
--   Clubs section
--   Communities section
--   Hobbies section
--   Event memories / previous events section
--   Bottom navigation
--   Home navigation
--   Explore navigation
--   My Events navigation
--   Clubs navigation
--   Profile navigation
--   Floating chatbot button placeholder
-
-### Student Home Navigation
-
-``` text
-Student Home
-│
-├── Home
-├── Explore
-├── My Events
-├── Clubs
-└── Profile
-```
-
-------------------------------------------------------------------------
+---
 
 ## 🔎 Search Experience
 
-The home screen uses a compact search interaction instead of keeping a
-large search field permanently visible.
+The Student Home screen includes an animated search interaction.
 
-``` text
-Search Icon
-     ↓
-Animated Search Bar
-     ↓
-Enter Event / Club / Community
-     ↓
-Search / Filter Results
-```
+### Current Search UI
 
-The search architecture will later be connected to the real Firebase
-event database.
+- Compact search icon.
+- Animated search bar.
+- Search input for events, clubs, and communities.
+- Search and filtering interface.
 
-------------------------------------------------------------------------
+The event discovery experience is connected with the application's event data.
 
-# 🤖 AI Assistant -- Planned
+---
 
-An AI-powered EventPulse assistant has been planned but is **not yet
-implemented**.
+## 🧑‍💼 Phase 4 — Organizer Dashboard & Event Management
 
-The planned assistant will eventually support:
-
--   Voice interaction
--   "Hey Bot" style activation
--   Current event queries
--   Upcoming event queries
--   Natural-language event search
--   My Events queries
--   Event recommendations
--   Event registration commands
--   App navigation commands
--   Personalized campus event suggestions
--   Text-to-speech responses
-
-Planned architecture:
-
-``` text
-User Voice
-    ↓
-Speech Recognition
-    ↓
-AI Assistant
-    ↓
-EventPulse Functions
-    ↓
-Firebase / Event Database
-    ↓
-AI Response
-    ↓
-Text-to-Speech
-```
-
-AI development will start after the core event database and
-event-management functionality are completed.
-
-------------------------------------------------------------------------
-
-# 🎨 Design System
-
-EventPulse currently follows a consistent visual design:
-
--   Off-white background
--   Sky-blue primary color
--   Dark navy text
--   Rounded cards and buttons
--   Soft shadows
--   Minimal modern layouts
--   Smooth animations
--   Student-focused interface
--   Consistent EventPulse branding
-
-The same design language will be maintained across Student, Organizer,
-Event, Profile, and other screens.
-
-------------------------------------------------------------------------
-
-# 🛠️ Technology Stack
-
--   **Kotlin**
--   **Android Studio**
--   **Jetpack Compose**
--   **Material 3**
--   **Android SDK**
--   **Gradle**
--   **Firebase**
--   **Firebase Authentication**
-
-Planned technologies for later phases may include Firebase Firestore,
-Firebase Storage, AI services, speech recognition, and text-to-speech.
-
-------------------------------------------------------------------------
-
-# 📱 Current Application Flow
-
-``` text
-                    EventPulse
-                        ↓
-                 Student Login
-                        ↓
-        ┌───────────────┴────────────────┐
-        ↓                                ↓
-Student Registration               Organizer Login
-        ↓                                ↓
-Firebase Account              Organizer Registration
-        ↓                                ↓
-        └───────────────┬────────────────┘
-                        ↓
-                 Authentication
-                        ↓
-                 Student Home
-                        ↓
-        ┌───────────────┼────────────────┐
-        ↓               ↓                ↓
-      Explore        My Events          Clubs
-                        ↓
-                     Profile
-```
-
-------------------------------------------------------------------------
-
-# 🔮 Upcoming Development
-
-### Core Event System
-
--   Firebase Firestore event database
--   Organizer event creation
--   Event editing
--   Event deletion
--   Event approval/management
--   Event details screen
--   Student event registration
--   My Events
--   Saved events
--   Event categories
--   Search and filters
--   Club management
--   Notifications
+A dedicated organizer dashboard has been implemented to manage campus events.
 
 ### Organizer Dashboard
 
--   Organizer dashboard
--   Create event
--   Manage events
--   View registrations
--   Event analytics
--   Organization profile
+- Organizer dashboard.
+- Total events count.
+- Published events count.
+- Draft events count.
+- Navigation to event management.
+- Navigation to registrations.
+- Organizer analytics section.
+- Organizer profile.
+- Logout functionality.
 
-### AI Integration
+### Event Management
 
-After the core event system is functional:
+Organizers can manage their own events through Firestore.
 
--   AI text assistant
--   Voice assistant
--   Natural-language event search
--   Event recommendations
--   AI-powered event registration
--   "Hey Bot" style interaction
+Implemented features:
 
-------------------------------------------------------------------------
+- Create new events.
+- Add event title and description.
+- Select event category.
+- Add event date and time.
+- Add event venue.
+- Set total available seats.
+- Set registration deadline.
+- Add organizer details.
+- Publish events.
+- Save events as drafts.
+- Edit existing events.
+- Delete events with confirmation.
+- Publish and unpublish events.
+- Search and filter organizer events.
 
-# 📂 Current Project Structure
+### Event Status
 
-``` text
+Events support two main statuses:
+
+- `published`
+- `draft`
+
+Published events are available for students to discover.
+
+### Organizer Registration Management
+
+Organizers can view and manage registrations for their events.
+
+Implemented features:
+
+- View event-wise registrations.
+- View registered student names.
+- View student email addresses.
+- View registration dates.
+- Registration count.
+- Seat availability information.
+- Search registered students.
+- Filter registrations.
+- Update registration status.
+- Export registration data as CSV.
+
+### Organizer Analytics
+
+- Event-wise registration counts.
+- Basic event registration analytics.
+
+### Organizer Profile
+
+- Organizer information.
+- Registered email address.
+- Organizer account details.
+- Logout functionality.
+
+---
+
+## 🤖 Phase 5 — EventPulse AI Assistant
+
+EventPulse includes a rule-based AI Assistant designed to help students interact with event information stored in the application's Firebase database.
+
+**Implementation approach:** The assistant uses predefined intent detection and application data. It does not depend on Gemini or an external AI API.
+
+### Current Features
+
+- AI Assistant interface.
+- Animated chatbot launcher.
+- Custom EventPulse robot mascot.
+- Personalized greeting.
+- Chat input interface.
+- Suggested query options.
+- Rule-based query handling.
+- My Registrations query.
+- Retrieval of registered event information from Firebase.
+
+### Planned Improvements
+
+- More natural-language query support.
+- Better event recommendations.
+- More personalized event discovery.
+- Additional Firebase-based assistant commands.
+- Registration actions with explicit user confirmation.
+
+---
+
+## 🎨 Design System
+
+EventPulse follows a consistent visual design across the application.
+
+- Off-white background.
+- Sky-blue primary color.
+- Dark navy text.
+- Rounded cards and buttons.
+- Soft shadows.
+- Modern layouts.
+- Smooth animations.
+- Student-focused interface.
+- Consistent EventPulse branding.
+- Custom AI Assistant mascot.
+
+The same design language is maintained across student and organizer screens.
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Kotlin | Android application development |
+| Android Studio | Development environment |
+| Jetpack Compose | UI development |
+| Material 3 | UI components and design |
+| Firebase Authentication | User authentication |
+| Cloud Firestore | Cloud database |
+| Gradle | Build system |
+| Android SDK | Android platform development |
+
+---
+
+## 📱 Current Application Modules
+
+```text
+                    EventPulse
+                        |
+             +----------+----------+
+             |                     |
+       Student Module        Organizer Module
+             |                     |
+       Student Login          Organizer Login
+             |                     |
+       Student Home          Organizer Dashboard
+             |                     |
+       Explore Events         Create Events
+             |                     |
+       Event Registration     Manage Events
+             |                     |
+       My Registrations       View Registrations
+             |                     |
+       Saved Events           Event Analytics
+             |                     |
+       AI Assistant           Organizer Profile
+             |                     |
+             +----------+----------+
+                        |
+                   Firebase
+                        |
+             +----------+----------+
+             |                     |
+       Firebase Auth          Cloud Firestore
+```
+
+---
+
+## 📂 Project Structure
+
+The project is organized into the main activity, UI screens, and theme components.
+
+```text
 com.eventpulse.app
 │
 ├── MainActivity.kt
@@ -350,8 +338,14 @@ com.eventpulse.app
     │   │   ├── OrganizerLoginScreen.kt
     │   │   └── OrganizerRegistrationScreen.kt
     │   │
-    │   └── home
-    │       └── StudentHomeScreen.kt
+    │   ├── home
+    │   │   └── StudentHomeScreen.kt
+    │   │
+    │   └── organizer
+    │       ├── OrganizerDashboardScreen.kt
+    │       ├── OrganizerEventsPage.kt
+    │       ├── OrganizerAnalyticsPage.kt
+    │       └── OrganizerProfilePage.kt
     │
     └── theme
         ├── Color.kt
@@ -359,35 +353,104 @@ com.eventpulse.app
         └── Type.kt
 ```
 
-------------------------------------------------------------------------
+*Note: This is a simplified overview of the main project components.*
 
-# 📌 Current Status
+---
 
-  Phase                                          Status
-  ---------------------------------------------- ----------------
-  Phase 0 -- Project Setup                       ✅ Completed
-  Phase 1 -- Authentication UI                   ✅ Completed
-  Phase 2 -- Firebase Backend & Authentication   ✅ Completed
-  Phase 3 -- Student Home / Dashboard UI         🚧 In Progress
-  Core Event Management                          ⏳ Upcoming
-  Organizer Dashboard                            ⏳ Upcoming
-  AI Assistant                                   ⏳ Planned
+## 📌 Current Project Status
 
-------------------------------------------------------------------------
+| Phase / Module | Status |
+|---|---|
+| Phase 0 — Project Setup | ✅ Completed |
+| Phase 1 — Authentication System | ✅ Completed |
+| Phase 2 — Firebase Integration | ✅ Completed |
+| Phase 3 — Student Home & Dashboard | ✅ Implemented |
+| Phase 4 — Organizer Dashboard | ✅ Implemented |
+| Event Creation & Management | ✅ Implemented |
+| Student Event Registration | ✅ Implemented |
+| Organizer Registration Management | ✅ Implemented |
+| Organizer Analytics & Profile | ✅ Implemented |
+| EventPulse AI Assistant | 🚧 In Progress |
+| Advanced AI Features | ⏳ Planned |
+| QR-Based Event Entry Verification | ⏳ Planned |
 
-# 🎯 Project Goal
+---
 
-EventPulse aims to provide a centralized campus platform where students
-can:
+## 🔮 Future Enhancements
 
--   Discover events
--   Explore clubs and communities
--   Search campus activities
--   Register for events
--   Manage their events
--   Receive notifications
--   Get personalized recommendations
--   Interact with an AI-powered campus assistant
+The following features are planned for upcoming development phases:
 
-The long-term goal is to make EventPulse a complete **campus event
-discovery and management platform**.
+### Student Experience
+
+- Advanced event search and filtering.
+- Improved personalized recommendations.
+- Enhanced saved events experience.
+- Notification system.
+
+### Event Management
+
+- Event poster uploads.
+- Advanced event analytics.
+- Improved registration management.
+- QR-based event entry verification.
+
+### Additional Android Features
+
+- Bottom sheets and dialogs.
+- MVVM architecture.
+- Repository pattern.
+- Kotlin Coroutines and Flow.
+- Room Database and offline support.
+- Location services and Google Maps integration.
+- Unit testing and UI testing.
+
+### AI Assistant
+
+- Advanced natural-language interaction.
+- Improved event recommendations.
+- Additional assistant commands.
+- Voice interaction.
+- Text-to-speech responses.
+
+---
+
+## 🎯 Project Goal
+
+EventPulse aims to provide a centralized campus platform where students and organizers can manage the complete campus event experience.
+
+Students will be able to:
+
+- Discover campus events.
+- Explore clubs and communities.
+- Search for activities.
+- Register for events.
+- Manage registered events.
+- Save interesting events.
+- Get personalized assistance.
+
+Organizers will be able to:
+
+- Create and publish events.
+- Manage existing events.
+- View student registrations.
+- Monitor event registration statistics.
+- Manage their organizer profiles.
+
+The long-term goal is to make EventPulse a complete **campus event discovery and management platform**.
+
+---
+
+## 👨‍💻 Development
+
+EventPulse is being developed as an Android application using Kotlin, Jetpack Compose, and Firebase.
+
+**Project Name:** EventPulse  
+**Platform:** Android  
+**Language:** Kotlin  
+**UI Framework:** Jetpack Compose  
+**Backend:** Firebase  
+**Database:** Cloud Firestore
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository and follow its development journey.
